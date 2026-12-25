@@ -6,6 +6,18 @@ Comment passer d’une mesure météo à une alerte par ville ? Le pipeline coll
 
 ![Tableau de bord météo sur trois jours](work/meteo_dashboard_3days.png)
 
+## Deux usages du même flux
+
+```mermaid
+flowchart TD
+    A["Observations Open-Meteo"] --> B["Kafka · weather_stream"]
+    B --> C["Spark · Alertes de vent et de chaleur"]
+    C --> D["Kafka · weather_transformed"]
+    D --> E["Agrégats par ville sur une minute"]
+    D --> F["Archives JSON par pays et par ville"]
+    F --> G["Tableau de bord sur trois jours"]
+```
+
 ## Suivre une observation
 
 | Étape | Traitement |
